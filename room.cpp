@@ -1,10 +1,10 @@
 #include "room.h"
 
-Room::Room(const char *newname)
+Room::Room(const char *name, const char *flavor)
 {
-  strcpy(name, newname);
+  strcpy(roomname,   name);
+  strcpy(flavortext, flavor);
   goal = 0;
-  message[0] = '\0';
   items.clear();
   exits.clear();
 }
@@ -12,14 +12,17 @@ Room::Room(const char *newname)
 Room::~Room()
 {}
 
-void Room::setMessage(const char *newmessage) {
-  strcpy(message, newmessage);
-}
+void Room::showMessage(void)
+{
 
-void Room::showMessage(void) {
-  if (message[0] != '\0') {
-    cout << "Here is " << message << endl;
-  }
+  cout << endl;
+  cout << "You are in the " << roomname << ".";
+
+  if (flavortext[0] != '\0')
+    {
+      cout << " " << flavortext;
+    }
+  cout << endl;
 
   cout << "There are exits:" << endl;
 
@@ -28,7 +31,8 @@ void Room::showMessage(void) {
     }
 }
   
-void Room::setExit(const char *exitName, Room *next) {
+void Room::setExit(const char *exitName, Room *next)
+{
   char *p;
   
   p = new char[STRINGSIZE];
@@ -38,15 +42,18 @@ void Room::setExit(const char *exitName, Room *next) {
   exits[p] = next;
 }
 
-void Room::setGoal(int newgoal) {
+void Room::setGoal(int newgoal)
+{
   goal = newgoal;
 }
 
-int Room::isGoal(void) {
+int Room::isGoal(void)
+{
   return goal;
 }
 
-void Room::dropItem(const char *newitem) {
+void Room::dropItem(const char *newitem)
+{
   char *p;
 
   // Allocate new area
@@ -57,8 +64,8 @@ void Room::dropItem(const char *newitem) {
   items.push_back(p);
 }
 
-void Room::pickItem(const char *newitem) {
-
+void Room::pickItem(const char *newitem)
+{
   for (int i = 0; i < items.size(); i++)
     {
       if (strcmp(items[i], newitem) == 0)
@@ -71,8 +78,8 @@ void Room::pickItem(const char *newitem) {
     }
 }
 
-void Room::showItem(void) {
-
+void Room::showItem(void)
+{
   if (items.size() > 0) {
     cout << "Items ";
 
@@ -83,6 +90,6 @@ void Room::showItem(void) {
     cout << endl;
 
   } else {
-    cout << "No items in this room" << endl;
+    cout << "No items in this room." << endl;
   }
 }

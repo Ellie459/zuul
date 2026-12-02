@@ -23,15 +23,15 @@ class Room
 {
  // protected variables
  protected:
-  char name[STRINGSIZE];
+  char roomname[STRINGSIZE];
   int goal;
-  char message[STRINGSIZE];
+  char flavortext[STRINGSIZE];
   vector<char *> items;
   map<char *, Room*, StringCompare> exits;
   
  public:
   // Constructor room object with room name
-  Room(const char *newname);
+  Room(const char *name, const char *flavor);
   // Destructor
   virtual ~Room();
 
@@ -40,7 +40,6 @@ class Room
 
   void setExit(const char *exitName, Room *next);
 
-  void setMessage(const char *newmessage);
   void showMessage(void);
 
   void dropItem(const char *newitem);
