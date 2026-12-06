@@ -18,6 +18,12 @@ struct StringCompare {
     }
 };
 
+typedef struct
+{
+    char name[STRINGSIZE];
+    char description[STRINGSIZE];
+} Item;
+
 // declares class room
 class Room
 {
@@ -26,7 +32,7 @@ class Room
   char roomname[STRINGSIZE];
   int goal;
   char flavortext[STRINGSIZE];
-  vector<char *> items;
+  vector<Item *> items;
   map<char *, Room*, StringCompare> exits;
   
  public:
@@ -39,11 +45,12 @@ class Room
   int isGoal(void);
 
   void setExit(const char *exitName, Room *next);
+  Room *checkExit(char *exitName);
 
   void showMessage(void);
 
-  void dropItem(const char *newitem);
-  void pickItem(const char *newitem);
+  void dropItem(Item *newItem);
+  Item *pickItem(const char *itemName);
   void showItem(void);
   
 };
