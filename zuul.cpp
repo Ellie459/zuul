@@ -1,6 +1,11 @@
 #include "room.h"
 
 int main(void) {
+  cout << "You are at a university." <<endl;
+  cout <<"Your friends are expecting for you to come into the meeting room with 5 items (plushie, pizza, treasure box, rust remover, scissor) in your hand." <<endl;
+  cout << "They will not want to see you not having all the items, so don't go into the meeting room if you don't have everything. good luck!" << endl;
+  cout << endl;
+  
   vector<Room *> roomList;
   vector<Item *> inventory;
   Room *current;
@@ -82,16 +87,16 @@ int main(void) {
   roomList[2] -> dropItem(&plushie);
   roomList[8] -> dropItem(&treasurebox);
   roomList[11] -> dropItem(&pizza);
-  roomList[14] -> dropItem(&scissor);
+  roomList[4] -> dropItem(&scissor);
   roomList[15] -> dropItem(&rustremover);
   
   // Set the Goal 
-  //roomList[4] -> setGoal(1);
+  roomList[13] -> setGoal(1);
 
   // Set Start point
   current = roomList[0];
-  
-  while (current -> isGoal() == 0) {
+  bool running = true;
+  while ((current -> isGoal() == 0) && (running == true)) {
     char option[STRINGSIZE];
 
     current -> showMessage();
@@ -111,7 +116,7 @@ int main(void) {
 
     if (strcmp(option, "QUIT") == 0)
       {
-	break;
+	running = false;
       }
     else if ((strcmp(option, "NORTH") == 0)
 	     || (strcmp(option, "SOUTH") == 0)
@@ -165,6 +170,7 @@ int main(void) {
 	cin >> itemName;
 	Item *newItem = (Item *)NULL;
 
+	bool found = false;
 	for (int i = 0; i < inventory.size(); i++)
 	  {
 	    if (strcmp(inventory[i] -> name, itemName) == 0)
@@ -173,7 +179,7 @@ int main(void) {
 		newItem = inventory[i];
 		// Remove it
 		inventory.erase(inventory.begin() + i);
-		break;
+		found = true;
 	      }
 	  }
 
@@ -193,18 +199,21 @@ int main(void) {
   if (current -> isGoal() == 0)
     {
       cout << "You lose. You've collected " << inventory.size() << " items." << endl;
+      cout << "Your fiends are disappointed at you." << endl;
     }
   else if (inventory.size() < 5)
     {
       current -> showMessage();
 
       cout << "You've reached the goal, but you've collected only " << inventory.size() << " items." << endl;
+      cout << "Your friends are disappointed at you." << endl;
     }
-  else if
+  else if (inventory.size() == 5)
     {
       current -> showMessage();
     
       cout << "You've reached the Goal and collected all items! Conguratulations!" << endl;
+      cout << "Your friends are proud of you." << endl;
       }
   
   // Clearing inventory

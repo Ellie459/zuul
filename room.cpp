@@ -36,7 +36,7 @@ void Room::showMessage(void)
   cout << "There are exits:" << endl;
 
   for (const auto& pair : exits) {
-    std::cout << pair.first << std::endl;
+    cout << pair.first << endl;
     }
 }
   
@@ -83,7 +83,6 @@ Item *Room::pickItem(const char *itemName)
 	  releaseItem = items[i];
 	  // Remove it
 	  items.erase(items.begin() + i);
-	  break;
 	}
     }
   return releaseItem;
