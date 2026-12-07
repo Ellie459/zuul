@@ -72,10 +72,18 @@ int main(void) {
   roomList[15] -> setExit("NORTH", roomList[12]);
 
   // Items
-  Item key = {"KEY", "A small brass key"};
+  Item plushie = {"PLUSHIE", "A bear stuffed animal"};
+  Item scissor = {"SCISSOR", "A sharp scissor"};
+  Item rustremover = {"RUSTREMOVER", "A chemical that removes rust"};
+  Item treasurebox = {"TREASUREBOX", "A small box."};
+  Item pizza = {"PIZZA", "It smells good."};
 
   // Dropping Items
-  roomList[0] -> dropItem(&key);
+  roomList[2] -> dropItem(&plushie);
+  roomList[8] -> dropItem(&treasurebox);
+  roomList[11] -> dropItem(&pizza);
+  roomList[14] -> dropItem(&scissor);
+  roomList[15] -> dropItem(&rustremover);
   
   // Set the Goal 
   //roomList[4] -> setGoal(1);
@@ -180,7 +188,7 @@ int main(void) {
       }
   }
   
-  /*
+  
   // You didn't reach the goal
   if (current -> isGoal() == 0)
     {
@@ -192,13 +200,13 @@ int main(void) {
 
       cout << "You've reached the goal, but you've collected only " << inventory.size() << " items." << endl;
     }
-  else
+  else if
     {
       current -> showMessage();
     
       cout << "You've reached the Goal and collected all items! Conguratulations!" << endl;
       }
-  */
+  
   // Clearing inventory
   inventory.clear();
 
