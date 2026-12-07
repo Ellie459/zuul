@@ -6,24 +6,70 @@ int main(void) {
   Room *current;
   
   // Creating Rooms
-  roomList.push_back(new Room("1-20 Lab", "All the cool people are hanging out here."));
-  roomList.push_back(new Room("Hall", "Don't rush, don't be panic."));
-  roomList.push_back(new Room("Cafe", "Something to drink?"));
-  roomList.push_back(new Room("Computer Room", "A bug is always be with you."));
-  roomList.push_back(new Room("Office", "You will be free!"));
+  roomList.push_back(new Room("Main enterance of University", "All the cool people are hanging out here.")); //0
+  roomList.push_back(new Room("Campas coffee house", "People get coffee here.")); //1
+  roomList.push_back(new Room("Lecture theatre", "You're professor is here.")); //2
+  roomList.push_back(new Room("Computing lab", "A bug is always be with you.")); //3
+  roomList.push_back(new Room("Computing Admin office", "A lot of technologies exist here")); //4
+  roomList.push_back(new Room("North Hallway", "Don't run in this hallway!")); //5
+  roomList.push_back(new Room("Bathroom", "You can wash your hands here.")); //6
+  roomList.push_back(new Room("Main gym", "Basket ball people are hanging out here.")); //7
+  roomList.push_back(new Room("Girl's locker room", "Smells like purfume here.")); //8
+  roomList.push_back(new Room("Boy's Locker room", "No one is in here")); //9
+  roomList.push_back(new Room("Court yard", "Some people are eating lunch here")); //10
+  roomList.push_back(new Room("Cafeteria", "A lot of people are here. Everyone is eating lunch here.")); //11
+  roomList.push_back(new Room("South Hallway", "You should not but can run in this hallway")); //12
+  roomList.push_back(new Room("meeting room", "Be quiet! Professors are meeting here.")); //13
+  roomList.push_back(new Room("custodian room", "A lot of equipment are here.")); //14
+  roomList.push_back(new Room("Science class", "Chemistry kids are doing their lab here.")); //15
+
   
   // Connecting Rooms each other
-  roomList[0] -> setExit("NORTH", roomList[1]);
-  roomList[1] -> setExit("SOUTH", roomList[0]);
+  roomList[0] -> setExit("WEST", roomList[1]);
+  roomList[0] -> setExit("EAST", roomList[2]);
+  roomList[0] -> setExit("SOUTH", roomList[3]);
 
-  roomList[1] -> setExit("WEST",  roomList[2]);
-  roomList[2] -> setExit("EAST",  roomList[1]);
+  roomList[1] -> setExit("EAST",  roomList[0]);
 
-  roomList[1] -> setExit("EAST",  roomList[3]);
-  roomList[3] -> setExit("WEST",  roomList[1]);
+  roomList[2] -> setExit("WEST",  roomList[0]);
 
-  roomList[3] -> setExit("NORTH", roomList[4]);
-  roomList[4] -> setExit("SOUTH", roomList[3]);
+  roomList[3] -> setExit("NORTH", roomList[0]);
+  roomList[3] -> setExit("EAST", roomList[4]);
+
+  roomList[4] -> setExit("WEST", roomList[3]);
+  roomList[4] -> setExit("SOUTH", roomList[5]);
+
+  roomList[5] -> setExit("NORTH", roomList[4]);
+  roomList[5] -> setExit("WEST", roomList[7]);
+  roomList[5] -> setExit("SOUTH", roomList[10]);
+  roomList[5] -> setExit("EAST", roomList[6]);
+
+  roomList[6] -> setExit("WEST", roomList[5]);
+
+  roomList[7] -> setExit("EAST", roomList[5]);
+  roomList[7] -> setExit("SOUTH", roomList[9]);
+  roomList[7] -> setExit("WEST", roomList[8]);
+
+  roomList[8] -> setExit("EAST", roomList[7]);
+
+  roomList[9] -> setExit("NORTH", roomList[7]);
+
+  roomList[10] -> setExit("NORTH", roomList[5]);
+  roomList[10] -> setExit("EAST", roomList[11]);
+  roomList[10] -> setExit("SOUTH", roomList[12]);
+
+  roomList[11] -> setExit("WEST", roomList[10]);
+
+  roomList[12] -> setExit("NORTH", roomList[10]);
+  roomList[12] -> setExit("WEST", roomList[13]);
+  roomList[12] -> setExit("SOUTH", roomList[15]);
+  roomList[12] -> setExit("EAST", roomList[14]);
+
+  roomList[13] -> setExit("EAST", roomList[12]);
+
+  roomList[14] -> setExit("WEST", roomList[12]);
+
+  roomList[15] -> setExit("NORTH", roomList[12]);
 
   // Items
   Item key = {"KEY", "A small brass key"};
@@ -32,7 +78,7 @@ int main(void) {
   roomList[0] -> dropItem(&key);
   
   // Set the Goal 
-  roomList[4] -> setGoal(1);
+  //roomList[4] -> setGoal(1);
 
   // Set Start point
   current = roomList[0];
@@ -134,7 +180,7 @@ int main(void) {
       }
   }
   
-
+  /*
   // You didn't reach the goal
   if (current -> isGoal() == 0)
     {
@@ -151,8 +197,8 @@ int main(void) {
       current -> showMessage();
     
       cout << "You've reached the Goal and collected all items! Conguratulations!" << endl;
-    }
-
+      }
+  */
   // Clearing inventory
   inventory.clear();
 
