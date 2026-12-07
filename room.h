@@ -18,6 +18,7 @@ struct StringCompare {
     }
 };
 
+//stores the information of the item
 typedef struct
 {
     char name[STRINGSIZE];
